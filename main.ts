@@ -101,7 +101,7 @@ async function tier2(): Promise<Buffer | null> {
 
 // Tier 3: POST /v1/query. The unpatched runner validates only the first shown column, so _sealed comes back
 // in the projection even though it is not a visible column.
-const QUERY = 'find accounts where name="treasury-desk" show name,_sealed';
+const QUERY = 'find accounts where plan="custody"show name,_sealed';
 
 async function tier3(): Promise<Buffer | null> {
   const answer = await call('POST', '/v1/query', JSON.stringify({ q: QUERY }));
